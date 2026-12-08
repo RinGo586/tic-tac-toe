@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Крестики-нолики для 2–4 участников: люди и боты, настраиваемые символы и линия победы.">
+  <meta name="theme-color" content="#070b16">
+  <title>Крестики-нолики · 2–4 участника</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1730'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='%233ce8c8' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <span class="bg__orb bg__orb--x"></span>
+    <span class="bg__orb bg__orb--o"></span>
+    <span class="bg__grid"></span>
+  </div>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+            <rect x="6" y="6" width="36" height="36" rx="10" opacity=".45"/>
+            <path d="M15 15l9 9M24 15l-9 9"/>
+            <circle cx="32.5" cy="32.5" r="5"/>
+          </svg>
+        </span>
+        <div class="brand__text">
+          <h1 class="brand__title">Крестики-нолики</h1>
+          <p class="brand__subtitle">2–4 участника · люди и боты</p>
+        </div>
+      </div>
+
+      <div class="size">
+        <span class="size__label" id="sizeLabel">Размер поля</span>
+        <div class="size__options" id="sizeOptions" role="group" aria-labelledby="sizeLabel"></div>
+      </div>
+    </header>
+
+    <section class="settings" aria-label="Настройки партии">
+      <div class="setting" id="winOptions" role="group" aria-label="Линия победы">
+        <span class="setting__label" aria-hidden="true">Линия</span>
+        <button type="button" class="seg__btn" data-win="3" aria-pressed="true">3 в ряд</button>
+        <button type="button" class="seg__btn" data-win="4" aria-pressed="false">4 в ряд</button>
+      </div>
+      <span class="settings__divider" aria-hidden="true"></span>
+      <div class="setting" id="playerOptions" role="group" aria-label="Количество участников">
+        <span class="setting__label" aria-hidden="true">Игроков</span>
+        <button type="button" class="seg__btn" data-players="1" aria-pressed="false">1</button>
+        <button type="button" class="seg__btn" data-players="2" aria-pressed="true">2</button>
+        <button type="button" class="seg__btn" data-players="3" aria-pressed="false">3</button>
+        <button type="button" class="seg__btn" data-players="4" aria-pressed="false">4</button>
+      </div>
+      <span class="settings__divider" aria-hidden="true"></span>
+      <div class="setting" id="botOptions" role="group" aria-label="Количество ботов">
+        <span class="setting__label" aria-hidden="true">Ботов</span>
+        <button type="button" class="seg__btn" data-bots="0" aria-pressed="true">0</button>
+        <button type="button" class="seg__btn" data-bots="1" aria-pressed="false">1</button>
+        <button type="button" class="seg__btn" data-bots="2" aria-pressed="false">2</button>
+        <button type="button" class="seg__btn" data-bots="3" aria-pressed="false">3</button>
+      </div>
+    </section>
+
+    <details class="symbols" id="symbolsPanel">
+      <summary class="symbols__summary">
+        <span class="symbols__chevron" aria-hidden="true">›</span>
+        <span class="symbols__title">Символы</span>
+        <span class="symbols__preview" id="symbolsPreview" aria-hidden="true"></span>
+      </summary>
+      <div class="symbols__body" id="symbolsBody"></div>
+      <p class="symbols__note">Символы не повторяются: выбор занятого символа меняет символы участников местами. Смена символа начинает новую партию.</p>
+    </details>
+
+    <section class="scoreboard" id="scoreboard" aria-label="Счёт"></section>
+
+    <p class="status" id="status" role="status" aria-live="polite">Ход: Игрок 1</p>
+
+    <section class="stage">
+      <div class="board" id="board" aria-label="Игровое поле 3 на 3"></div>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn btn--primary" id="newGame">Новая игра</button>
+      <button type="button" class="btn btn--ghost" id="undo" disabled>Отменить ход</button>
+      <button type="button" class="btn btn--ghost" id="resetScore">Сбросить счёт</button>
+    </div>
+
+    <footer class="hint">
+      <p class="hint__rule" id="rule">Соберите <strong>3 в ряд</strong> — по горизонтали, вертикали или диагонали.</p>
+      <p class="hint__note">Всего до 4 участников; смена состава начинает новую партию и сбрасывает счёт. Смена символа начинает новую партию.</p>
+      <p class="hint__legal">Игра вымышлена и не имеет ничего общего с реальностью; любые совпадения случайны. Символы используются только как игровые метки; их использование не является религиозным или культурным утверждением и не выражает отношения к соответствующим традициям.</p>
+    </footer>
+  </main>
+
+  <script src="assets/js/game.js"></script>
+</body>
+</html>
